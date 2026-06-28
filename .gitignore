@@ -1,0 +1,17 @@
+# Virtual environment
+venv/
+__pycache__/
+*.pyc
+
+# llama.cpp installation (auto-created, large binary)
+llama.cpp/
+
+# User configuration files
+config.json
+
+# Presets (user-created)
+presets/
+
+# OS files
+.DS_Store
+Thumbs.db

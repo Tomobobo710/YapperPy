@@ -1,0 +1,1860 @@
+{
+  "help": {
+    "type": "boolean",
+    "short": "-h",
+    "section": "info",
+    "default": false,
+    "description": "print usage and exit"
+  },
+  "version": {
+    "type": "boolean",
+    "section": "info",
+    "default": false,
+    "description": "show version and build info"
+  },
+  "license": {
+    "type": "boolean",
+    "section": "info",
+    "default": false,
+    "description": "show source code license and dependencies"
+  },
+  "cache-list": {
+    "type": "boolean",
+    "short": "-cl",
+    "section": "info",
+    "default": false,
+    "description": "show list of models in cache"
+  },
+  "completion-bash": {
+    "type": "boolean",
+    "section": "info",
+    "default": false,
+    "description": "print source-able bash completion script for llama.cpp"
+  },
+  "threads": {
+    "type": "number",
+    "short": "-t",
+    "section": "cpu",
+    "default": -1,
+    "description": "number of CPU threads to use during generation"
+  },
+  "threads-batch": {
+    "type": "number",
+    "short": "-tb",
+    "section": "cpu",
+    "default": -1,
+    "description": "number of threads to use during batch and prompt processing"
+  },
+  "cpu-mask": {
+    "type": "text",
+    "short": "-C",
+    "section": "cpu",
+    "default": "",
+    "description": "CPU affinity mask: arbitrarily long hex"
+  },
+  "cpu-range": {
+    "type": "text",
+    "short": "-Cr",
+    "section": "cpu",
+    "default": null,
+    "description": "range of CPUs for affinity (e.g., 0-3)"
+  },
+  "cpu-strict": {
+    "type": "number",
+    "options": [
+      "0",
+      "1"
+    ],
+    "section": "cpu",
+    "default": 0,
+    "description": "use strict CPU placement"
+  },
+  "prio": {
+    "type": "number",
+    "section": "cpu",
+    "default": 0,
+    "description": "set process/thread priority: -1=low, 0=normal, 1=medium, 2=high, 3=realtime"
+  },
+  "poll": {
+    "type": "number",
+    "section": "cpu",
+    "default": 50,
+    "description": "use polling level to wait for work (0-100)"
+  },
+  "cpu-mask-batch": {
+    "type": "text",
+    "short": "-Cb",
+    "section": "cpu",
+    "default": null,
+    "description": "CPU affinity mask for batch processing"
+  },
+  "cpu-range-batch": {
+    "type": "text",
+    "short": "-Crb",
+    "section": "cpu",
+    "default": null,
+    "description": "ranges of CPUs for affinity for batch"
+  },
+  "cpu-strict-batch": {
+    "type": "number",
+    "options": [
+      "0",
+      "1"
+    ],
+    "section": "cpu",
+    "default": 0,
+    "description": "use strict CPU placement for batch"
+  },
+  "prio-batch": {
+    "type": "number",
+    "section": "cpu",
+    "default": 0,
+    "description": "set process/thread priority for batch: 0=normal, 1=medium, 2=high, 3=realtime"
+  },
+  "poll-batch": {
+    "type": "number",
+    "options": [
+      "0",
+      "1"
+    ],
+    "section": "cpu",
+    "default": 0,
+    "description": "use polling to wait for work for batch"
+  },
+  "ctx-size": {
+    "type": "number",
+    "short": "-c",
+    "section": "essential",
+    "default": 0,
+    "description": "size of the prompt context (0 = loaded from model)"
+  },
+  "n-predict": {
+    "type": "number",
+    "short": "-n",
+    "section": "generation",
+    "default": -1,
+    "description": "number of tokens to predict (-1 = infinity)"
+  },
+  "batch-size": {
+    "type": "number",
+    "short": "-b",
+    "section": "performance",
+    "default": 2048,
+    "description": "logical maximum batch size"
+  },
+  "ubatch-size": {
+    "type": "number",
+    "short": "-ub",
+    "section": "performance",
+    "default": 512,
+    "description": "physical maximum batch size"
+  },
+  "keep": {
+    "type": "number",
+    "section": "generation",
+    "default": 0,
+    "description": "number of tokens to keep from initial prompt (-1 = all)"
+  },
+  "swa-full": {
+    "type": "boolean",
+    "section": "cache",
+    "default": false,
+    "description": "use full-size SWA cache"
+  },
+  "flash-attn": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--flash-attn",
+        "on"
+      ],
+      "off": [
+        "--flash-attn",
+        "off"
+      ],
+      "auto": [
+        "--flash-attn",
+        "auto"
+      ]
+    },
+    "short": "-fa",
+    "section": "attention",
+    "default": "auto",
+    "description": "set Flash Attention use"
+  },
+  "perf": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--perf"
+      ],
+      "off": [
+        "--no-perf"
+      ]
+    },
+    "section": "performance",
+    "default": "off",
+    "description": "whether to enable internal libllama performance timings"
+  },
+  "escape": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--escape"
+      ],
+      "off": [
+        "--no-escape"
+      ]
+    },
+    "short": "-e",
+    "section": "generation",
+    "default": "on",
+    "description": "whether to process escape sequences (\\n, \\r, \\t, \\', \\\", \\\\)"
+  },
+  "rope-scaling": {
+    "type": "select",
+    "options": [
+      "none",
+      "linear",
+      "yarn"
+    ],
+    "section": "rope",
+    "default": null,
+    "description": "RoPE frequency scaling method (default: loaded from model)"
+  },
+  "rope-scale": {
+    "type": "number",
+    "section": "rope",
+    "default": null,
+    "description": "RoPE context scaling factor, expands context by a factor of N"
+  },
+  "rope-freq-base": {
+    "type": "number",
+    "section": "rope",
+    "default": null,
+    "description": "RoPE base frequency, used by NTK-aware scaling (default: loaded from model)"
+  },
+  "rope-freq-scale": {
+    "type": "number",
+    "section": "rope",
+    "default": null,
+    "description": "RoPE frequency scaling factor, expands context by a factor of 1/N"
+  },
+  "yarn-orig-ctx": {
+    "type": "number",
+    "section": "rope",
+    "default": 0,
+    "description": "YaRN: original context size of model (0 = model training context size)"
+  },
+  "yarn-ext-factor": {
+    "type": "number",
+    "section": "rope",
+    "default": -1.0,
+    "description": "YaRN: extrapolation mix factor (-1.0 = full interpolation)"
+  },
+  "yarn-attn-factor": {
+    "type": "number",
+    "section": "rope",
+    "default": -1.0,
+    "description": "YaRN: scale sqrt(t) or attention magnitude"
+  },
+  "yarn-beta-slow": {
+    "type": "number",
+    "section": "rope",
+    "default": -1.0,
+    "description": "YaRN: high correction dim or alpha"
+  },
+  "yarn-beta-fast": {
+    "type": "number",
+    "section": "rope",
+    "default": -1.0,
+    "description": "YaRN: low correction dim or beta"
+  },
+  "kv-offload": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--kv-offload"
+      ],
+      "off": [
+        "--no-kv-offload"
+      ]
+    },
+    "short": "-kvo",
+    "section": "cache",
+    "default": "on",
+    "description": "whether to enable KV cache offloading"
+  },
+  "repack": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--repack"
+      ],
+      "off": [
+        "--no-repack"
+      ]
+    },
+    "short": "-nr",
+    "section": "performance",
+    "default": "on",
+    "description": "whether to enable weight repacking"
+  },
+  "no-host": {
+    "type": "boolean",
+    "section": "memory",
+    "default": false,
+    "description": "bypass host buffer allowing extra buffers to be used"
+  },
+  "cache-type-k": {
+    "type": "select",
+    "options": [
+      "f32",
+      "f16",
+      "bf16",
+      "q8_0",
+      "q4_0",
+      "q4_1",
+      "iq4_nl",
+      "q5_0",
+      "q5_1"
+    ],
+    "short": "-ctk",
+    "section": "cache",
+    "default": "f16",
+    "description": "KV cache data type for K"
+  },
+  "cache-type-v": {
+    "type": "select",
+    "options": [
+      "f32",
+      "f16",
+      "bf16",
+      "q8_0",
+      "q4_0",
+      "q4_1",
+      "iq4_nl",
+      "q5_0",
+      "q5_1"
+    ],
+    "short": "-ctv",
+    "section": "cache",
+    "default": "f16",
+    "description": "KV cache data type for V"
+  },
+  "defrag-thold": {
+    "type": "number",
+    "short": "-dt",
+    "section": "cache",
+    "default": null,
+    "description": "KV cache defragmentation threshold (DEPRECATED)"
+  },
+  "mlock": {
+    "type": "boolean",
+    "section": "memory",
+    "default": false,
+    "description": "force system to keep model in RAM rather than swapping"
+  },
+  "mmap": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--mmap"
+      ],
+      "off": [
+        "--no-mmap"
+      ]
+    },
+    "section": "memory",
+    "default": "on",
+    "description": "whether to memory-map model (slower load but may reduce pageouts if disabled)"
+  },
+  "direct-io": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--direct-io"
+      ],
+      "off": [
+        "--no-direct-io"
+      ]
+    },
+    "short": "-dio",
+    "section": "memory",
+    "default": "off",
+    "description": "use DirectIO if available"
+  },
+  "numa": {
+    "type": "select",
+    "options": [
+      "distribute",
+      "isolate",
+      "numactl"
+    ],
+    "section": "cpu",
+    "default": null,
+    "description": "attempt optimizations that help on some NUMA systems"
+  },
+  "device": {
+    "type": "text",
+    "short": "-dev",
+    "section": "gpu",
+    "default": null,
+    "description": "comma-separated list of devices to use for offloading"
+  },
+  "list-devices": {
+    "type": "boolean",
+    "section": "gpu",
+    "default": false,
+    "description": "print list of available devices and exit"
+  },
+  "override-tensor": {
+    "type": "text",
+    "short": "-ot",
+    "section": "gpu",
+    "default": null,
+    "description": "override tensor buffer type (format: tensor_name=buffer_type)"
+  },
+  "cpu-moe": {
+    "type": "boolean",
+    "short": "-cmoe",
+    "section": "gpu",
+    "default": false,
+    "description": "keep all Mixture of Experts (MoE) weights in the CPU"
+  },
+  "n-cpu-moe": {
+    "type": "number",
+    "short": "-ncmoe",
+    "section": "gpu",
+    "default": null,
+    "description": "keep the MoE weights of the first N layers in the CPU"
+  },
+  "gpu-layers": {
+    "type": "text",
+    "short": "-ngl",
+    "section": "gpu",
+    "default": "auto",
+    "description": "max. number of layers to store in VRAM (number, 'auto', or 'all')"
+  },
+  "split-mode": {
+    "type": "select",
+    "options": [
+      "none",
+      "layer",
+      "row",
+      "tensor"
+    ],
+    "short": "-sm",
+    "section": "gpu",
+    "default": "layer",
+    "description": "how to split the model across multiple GPUs"
+  },
+  "tensor-split": {
+    "type": "text",
+    "short": "-ts",
+    "section": "gpu",
+    "default": null,
+    "description": "fraction of the model to offload to each GPU (e.g., 3,1 for 75% GPU0, 25% GPU1)"
+  },
+  "main-gpu": {
+    "type": "number",
+    "short": "-mg",
+    "section": "gpu",
+    "default": 0,
+    "description": "the GPU to use for the model or for intermediate results"
+  },
+  "fit": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--fit",
+        "on"
+      ],
+      "off": [
+        "--fit",
+        "off"
+      ]
+    },
+    "short": "-fit",
+    "section": "gpu",
+    "default": "on",
+    "description": "whether to adjust unset arguments to fit in device memory"
+  },
+  "fit-target": {
+    "type": "text",
+    "short": "-fitt",
+    "section": "gpu",
+    "default": "1024",
+    "description": "target margin per device for --fit (MiB, comma-separated)"
+  },
+  "fit-ctx": {
+    "type": "number",
+    "short": "-fitc",
+    "section": "gpu",
+    "default": 4096,
+    "description": "minimum ctx size that can be set by --fit option"
+  },
+  "check-tensors": {
+    "type": "boolean",
+    "section": "gpu",
+    "default": false,
+    "description": "check model tensor data for invalid values"
+  },
+  "override-kv": {
+    "type": "text",
+    "section": "advanced",
+    "default": null,
+    "description": "advanced option to override model metadata (format: KEY=TYPE:VALUE,...)"
+  },
+  "op-offload": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--op-offload"
+      ],
+      "off": [
+        "--no-op-offload"
+      ]
+    },
+    "section": "gpu",
+    "default": "on",
+    "description": "whether to offload host tensor operations to device"
+  },
+  "lora": {
+    "type": "file",
+    "section": "adapters",
+    "default": null,
+    "description": "path to LoRA adapter (comma-separated for multiple)"
+  },
+  "lora-scaled": {
+    "type": "text",
+    "section": "adapters",
+    "default": null,
+    "description": "path to LoRA adapter with scaling (format: FNAME:SCALE,...)"
+  },
+  "control-vector": {
+    "type": "file",
+    "section": "adapters",
+    "default": null,
+    "description": "add a control vector (comma-separated for multiple)"
+  },
+  "control-vector-scaled": {
+    "type": "text",
+    "section": "adapters",
+    "default": null,
+    "description": "add a control vector with scaling (format: FNAME:SCALE,...)"
+  },
+  "control-vector-layer-range": {
+    "type": "text",
+    "section": "adapters",
+    "default": null,
+    "description": "layer range to apply the control vector(s) to (START END)"
+  },
+  "lora-init-without-apply": {
+    "type": "boolean",
+    "section": "adapters",
+    "default": false,
+    "description": "load LoRA adapters without applying them (apply later via API)"
+  },
+  "model": {
+    "type": "file",
+    "short": "-m",
+    "section": "essential",
+    "default": null,
+    "description": "model path to load (not required if a preset is enabled)"
+  },
+  "model-url": {
+    "type": "text",
+    "short": "-mu",
+    "section": "model-sources",
+    "default": null,
+    "description": "model download url"
+  },
+  "docker-repo": {
+    "type": "text",
+    "short": "-dr",
+    "section": "model-sources",
+    "default": null,
+    "description": "Docker Hub model repository (format: [repo/]model[:quant])"
+  },
+  "hf-repo": {
+    "type": "text",
+    "short": "-hf",
+    "section": "model-sources",
+    "default": null,
+    "description": "Hugging Face model repository (format: user/model[:quant])"
+  },
+  "hf-file": {
+    "type": "text",
+    "short": "-hff",
+    "section": "model-sources",
+    "default": null,
+    "description": "Hugging Face model file (overrides quant in --hf-repo)"
+  },
+  "hf-repo-v": {
+    "type": "text",
+    "short": "-hfv",
+    "section": "model-sources",
+    "default": null,
+    "description": "Hugging Face model repository for vocoder model"
+  },
+  "hf-file-v": {
+    "type": "text",
+    "short": "-hffv",
+    "section": "model-sources",
+    "default": null,
+    "description": "Hugging Face model file for vocoder model"
+  },
+  "hf-token": {
+    "type": "text",
+    "short": "-hft",
+    "section": "model-sources",
+    "default": null,
+    "description": "Hugging Face access token"
+  },
+  "log-disable": {
+    "type": "boolean",
+    "section": "logging",
+    "default": false,
+    "description": "Disable logging"
+  },
+  "log-file": {
+    "type": "file",
+    "section": "logging",
+    "default": null,
+    "description": "Log to file"
+  },
+  "log-colors": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--log-colors",
+        "on"
+      ],
+      "off": [
+        "--log-colors",
+        "off"
+      ],
+      "auto": [
+        "--log-colors",
+        "auto"
+      ]
+    },
+    "section": "logging",
+    "default": "auto",
+    "description": "Set colored logging"
+  },
+  "verbose": {
+    "type": "boolean",
+    "short": "-v",
+    "section": "logging",
+    "default": false,
+    "description": "Set verbosity level to infinity (log all messages)"
+  },
+  "offline": {
+    "type": "boolean",
+    "section": "network",
+    "default": false,
+    "description": "Offline mode: forces use of cache, prevents network access"
+  },
+  "log-verbosity": {
+    "type": "number",
+    "short": "-lv",
+    "section": "logging",
+    "default": 3,
+    "description": "Set the verbosity threshold (0=generic, 1=error, 2=warning, 3=info, 4=debug)"
+  },
+  "log-prefix": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--log-prefix"
+      ],
+      "off": [
+        "--no-log-prefix"
+      ]
+    },
+    "section": "logging",
+    "default": null,
+    "description": "Enable prefix in log messages"
+  },
+  "log-timestamps": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--log-timestamps"
+      ],
+      "off": [
+        "--no-log-timestamps"
+      ]
+    },
+    "section": "logging",
+    "default": null,
+    "description": "Enable timestamps in log messages"
+  },
+  "spec-draft-type-k": {
+    "type": "select",
+    "options": [
+      "f32",
+      "f16",
+      "bf16",
+      "q8_0",
+      "q4_0",
+      "q4_1",
+      "iq4_nl",
+      "q5_0",
+      "q5_1"
+    ],
+    "short": "-ctkd",
+    "section": "speculative",
+    "default": "f16",
+    "description": "KV cache data type for K for the draft model"
+  },
+  "spec-draft-type-v": {
+    "type": "select",
+    "options": [
+      "f32",
+      "f16",
+      "bf16",
+      "q8_0",
+      "q4_0",
+      "q4_1",
+      "iq4_nl",
+      "q5_0",
+      "q5_1"
+    ],
+    "short": "-ctvd",
+    "section": "speculative",
+    "default": "f16",
+    "description": "KV cache data type for V for the draft model"
+  },
+  "samplers": {
+    "type": "text",
+    "section": "sampling",
+    "default": "penalties;dry;top_n_sigma;top_k;typ_p;top_p;min_p;xtc;temperature",
+    "description": "samplers that will be used for generation in order (separated by ';')"
+  },
+  "seed": {
+    "type": "number",
+    "short": "-s",
+    "section": "generation",
+    "default": -1,
+    "description": "RNG seed (-1 = random)"
+  },
+  "sampling-seq": {
+    "type": "text",
+    "section": "sampling",
+    "default": "edskypmxt",
+    "description": "simplified sequence for samplers"
+  },
+  "ignore-eos": {
+    "type": "boolean",
+    "section": "generation",
+    "default": false,
+    "description": "ignore end of stream token and continue generating"
+  },
+  "temp": {
+    "type": "number",
+    "section": "sampling",
+    "default": 0.8,
+    "description": "temperature"
+  },
+  "top-k": {
+    "type": "number",
+    "section": "sampling",
+    "default": 40,
+    "description": "top-k sampling (0 = disabled)"
+  },
+  "top-p": {
+    "type": "number",
+    "section": "sampling",
+    "default": 0.95,
+    "description": "top-p sampling (1.0 = disabled)"
+  },
+  "min-p": {
+    "type": "number",
+    "section": "sampling",
+    "default": 0.05,
+    "description": "min-p sampling (0.0 = disabled)"
+  },
+  "top-nsigma": {
+    "type": "number",
+    "section": "sampling",
+    "default": -1.0,
+    "description": "top-n-sigma sampling (-1.0 = disabled)"
+  },
+  "xtc-probability": {
+    "type": "number",
+    "section": "sampling",
+    "default": 0.0,
+    "description": "xtc probability (0.0 = disabled)"
+  },
+  "xtc-threshold": {
+    "type": "number",
+    "section": "sampling",
+    "default": 0.1,
+    "description": "xtc threshold (1.0 = disabled)"
+  },
+  "typical": {
+    "type": "number",
+    "section": "sampling",
+    "default": 1.0,
+    "description": "locally typical sampling parameter (1.0 = disabled)"
+  },
+  "repeat-last-n": {
+    "type": "number",
+    "section": "sampling",
+    "default": 64,
+    "description": "last n tokens to consider for penalize (-1 = ctx_size)"
+  },
+  "repeat-penalty": {
+    "type": "number",
+    "section": "sampling",
+    "default": 1.0,
+    "description": "penalize repeat sequence of tokens (1.0 = disabled)"
+  },
+  "presence-penalty": {
+    "type": "number",
+    "section": "sampling",
+    "default": 0.0,
+    "description": "repeat alpha presence penalty (0.0 = disabled)"
+  },
+  "frequency-penalty": {
+    "type": "number",
+    "section": "sampling",
+    "default": 0.0,
+    "description": "repeat alpha frequency penalty (0.0 = disabled)"
+  },
+  "dry-multiplier": {
+    "type": "number",
+    "section": "sampling",
+    "default": 0.0,
+    "description": "set DRY sampling multiplier (0.0 = disabled)"
+  },
+  "dry-base": {
+    "type": "number",
+    "section": "sampling",
+    "default": 1.75,
+    "description": "set DRY sampling base value"
+  },
+  "dry-allowed-length": {
+    "type": "number",
+    "section": "sampling",
+    "default": 2,
+    "description": "set allowed length for DRY sampling"
+  },
+  "dry-penalty-last-n": {
+    "type": "number",
+    "section": "sampling",
+    "default": -1,
+    "description": "set DRY penalty for the last n tokens (-1 = context size)"
+  },
+  "dry-sequence-breaker": {
+    "type": "text",
+    "section": "sampling",
+    "default": null,
+    "description": "add sequence breaker for DRY sampling (clears defaults; use 'none' to disable all)"
+  },
+  "adaptive-target": {
+    "type": "number",
+    "section": "sampling",
+    "default": -1.0,
+    "description": "adaptive-p: select tokens near this probability (0.0-1.0, negative = disabled)"
+  },
+  "adaptive-decay": {
+    "type": "number",
+    "section": "sampling",
+    "default": 0.9,
+    "description": "adaptive-p: decay rate for target adaptation (0.0-0.99)"
+  },
+  "dynatemp-range": {
+    "type": "number",
+    "section": "sampling",
+    "default": 0.0,
+    "description": "dynamic temperature range (0.0 = disabled)"
+  },
+  "dynatemp-exp": {
+    "type": "number",
+    "section": "sampling",
+    "default": 1.0,
+    "description": "dynamic temperature exponent"
+  },
+  "mirostat": {
+    "type": "number",
+    "section": "sampling",
+    "default": 0,
+    "description": "use Mirostat sampling (0=disabled, 1=Mirostat, 2=Mirostat 2.0)"
+  },
+  "mirostat-lr": {
+    "type": "number",
+    "section": "sampling",
+    "default": 0.1,
+    "description": "Mirostat learning rate (eta)"
+  },
+  "mirostat-ent": {
+    "type": "number",
+    "section": "sampling",
+    "default": 5.0,
+    "description": "Mirostat target entropy (tau)"
+  },
+  "logit-bias": {
+    "type": "text",
+    "short": "-l",
+    "section": "sampling",
+    "default": null,
+    "description": "modifies the likelihood of token (format: TOKEN_ID+/-BIAS)"
+  },
+  "grammar": {
+    "type": "text",
+    "section": "constraints",
+    "default": null,
+    "description": "BNF-like grammar to constrain generations"
+  },
+  "grammar-file": {
+    "type": "file",
+    "section": "constraints",
+    "default": null,
+    "description": "file to read grammar from"
+  },
+  "json-schema": {
+    "type": "text",
+    "short": "-j",
+    "section": "constraints",
+    "default": null,
+    "description": "JSON schema to constrain generations"
+  },
+  "json-schema-file": {
+    "type": "file",
+    "short": "-jf",
+    "section": "constraints",
+    "default": null,
+    "description": "File containing a JSON schema"
+  },
+  "backend-sampling": {
+    "type": "boolean",
+    "short": "-bs",
+    "section": "sampling",
+    "default": false,
+    "description": "enable backend sampling (experimental)"
+  },
+  "ctx-checkpoints": {
+    "type": "number",
+    "short": "-ctxcp",
+    "section": "cache",
+    "default": 32,
+    "description": "max number of context checkpoints to create per slot"
+  },
+  "cache-ram": {
+    "type": "number",
+    "short": "-cram",
+    "section": "cache",
+    "default": 8192,
+    "description": "set the maximum cache size in MiB (-1 = no limit, 0 = disable)"
+  },
+  "kv-unified": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--kv-unified",
+        "on"
+      ],
+      "off": [
+        "--kv-unified",
+        "off"
+      ]
+    },
+    "short": "-kvu",
+    "section": "cache",
+    "default": "on",
+    "description": "use single unified KV buffer shared across all sequences"
+  },
+  "cache-idle-slots": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--cache-idle-slots",
+        "on"
+      ],
+      "off": [
+        "--cache-idle-slots",
+        "off"
+      ]
+    },
+    "section": "cache",
+    "default": "on",
+    "description": "save and clear idle slots on new task (requires unified KV and cache-ram)"
+  },
+  "context-shift": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--context-shift"
+      ],
+      "off": [
+        "--no-context-shift"
+      ]
+    },
+    "section": "generation",
+    "default": "off",
+    "description": "whether to use context shift on infinite text generation"
+  },
+  "reverse-prompt": {
+    "type": "text",
+    "short": "-r",
+    "section": "generation",
+    "default": null,
+    "description": "halt generation at PROMPT, return control in interactive mode"
+  },
+  "special": {
+    "type": "boolean",
+    "short": "-sp",
+    "section": "generation",
+    "default": false,
+    "description": "special tokens output enabled"
+  },
+  "warmup": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--warmup"
+      ],
+      "off": [
+        "--no-warmup"
+      ]
+    },
+    "section": "performance",
+    "default": "on",
+    "description": "whether to perform warmup with an empty run"
+  },
+  "spm-infill": {
+    "type": "boolean",
+    "section": "embeddings",
+    "default": false,
+    "description": "use Suffix/Prefix/Middle pattern for infill (instead of Prefix/Suffix/Middle)"
+  },
+  "pooling": {
+    "type": "select",
+    "options": [
+      "none",
+      "mean",
+      "cls",
+      "last",
+      "rank"
+    ],
+    "section": "embeddings",
+    "default": null,
+    "description": "pooling type for embeddings (use model default if unspecified)"
+  },
+  "cont-batching": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--cont-batching"
+      ],
+      "off": [
+        "--no-cont-batching"
+      ]
+    },
+    "short": "-cb",
+    "section": "performance",
+    "default": "on",
+    "description": "whether to enable continuous batching (dynamic batching)"
+  },
+  "mmproj": {
+    "type": "file",
+    "short": "-mm",
+    "section": "multimodal",
+    "default": null,
+    "description": "path to a multimodal projector file"
+  },
+  "mmproj-url": {
+    "type": "text",
+    "short": "-mmu",
+    "section": "multimodal",
+    "default": null,
+    "description": "URL to a multimodal projector file"
+  },
+  "mmproj-auto": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--mmproj-auto"
+      ],
+      "off": [
+        "--no-mmproj"
+      ]
+    },
+    "section": "multimodal",
+    "default": "on",
+    "description": "whether to use multimodal projector file (if available)"
+  },
+  "mmproj-offload": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--mmproj-offload"
+      ],
+      "off": [
+        "--no-mmproj-offload"
+      ]
+    },
+    "section": "multimodal",
+    "default": "on",
+    "description": "whether to enable GPU offloading for multimodal projector"
+  },
+  "image-min-tokens": {
+    "type": "number",
+    "section": "multimodal",
+    "default": null,
+    "description": "minimum number of tokens each image can take (vision models with dynamic resolution)"
+  },
+  "image-max-tokens": {
+    "type": "number",
+    "section": "multimodal",
+    "default": null,
+    "description": "maximum number of tokens each image can take (vision models with dynamic resolution)"
+  },
+  "alias": {
+    "type": "text",
+    "short": "-a",
+    "section": "api",
+    "default": null,
+    "description": "set model name aliases, comma-separated (to be used by API)"
+  },
+  "tags": {
+    "type": "text",
+    "section": "api",
+    "default": null,
+    "description": "set model tags, comma-separated (informational)"
+  },
+  "host": {
+    "type": "text",
+    "section": "server",
+    "default": "127.0.0.1",
+    "description": "IP address to listen, or UNIX socket if address ends with .sock"
+  },
+  "port": {
+    "type": "number",
+    "section": "server",
+    "default": 8080,
+    "description": "port to listen"
+  },
+  "reuse-port": {
+    "type": "boolean",
+    "section": "server",
+    "default": false,
+    "description": "allow multiple sockets to bind to the same port"
+  },
+  "path": {
+    "type": "file",
+    "section": "server",
+    "default": "",
+    "description": "path to serve static files from"
+  },
+  "api-prefix": {
+    "type": "text",
+    "section": "api",
+    "default": "",
+    "description": "prefix path the server serves from, without the trailing slash"
+  },
+  "ui-config": {
+    "type": "text",
+    "section": "server",
+    "default": null,
+    "description": "JSON that provides default UI settings (overrides UI defaults)"
+  },
+  "ui-config-file": {
+    "type": "file",
+    "section": "server",
+    "default": null,
+    "description": "JSON file that provides default UI settings"
+  },
+  "ui-mcp-proxy": {
+    "type": "boolean",
+    "section": "server",
+    "default": false,
+    "description": "experimental: whether to enable MCP CORS proxy"
+  },
+  "ui": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--ui"
+      ],
+      "off": [
+        "--no-webui"
+      ]
+    },
+    "section": "server",
+    "default": "on",
+    "description": "whether to enable the Web UI"
+  },
+  "tools": {
+    "type": "text",
+    "section": "server",
+    "default": null,
+    "description": "experimental: enable built-in tools for AI agents (use 'all' or comma-separated list)"
+  },
+  "embedding": {
+    "type": "boolean",
+    "section": "features",
+    "default": false,
+    "description": "restrict to only support embedding use case; use only with dedicated embedding models"
+  },
+  "reranking": {
+    "type": "boolean",
+    "section": "features",
+    "default": false,
+    "description": "enable reranking endpoint on server"
+  },
+  "api-key": {
+    "type": "text",
+    "section": "api",
+    "default": null,
+    "description": "API key to use for authentication (comma-separated for multiple)"
+  },
+  "api-key-file": {
+    "type": "file",
+    "section": "api",
+    "default": null,
+    "description": "path to file containing API keys"
+  },
+  "ssl-key-file": {
+    "type": "file",
+    "section": "security",
+    "default": null,
+    "description": "path to a PEM-encoded SSL private key"
+  },
+  "ssl-cert-file": {
+    "type": "file",
+    "section": "security",
+    "default": null,
+    "description": "path to a PEM-encoded SSL certificate"
+  },
+  "chat-template-kwargs": {
+    "type": "text",
+    "section": "templates",
+    "default": null,
+    "description": "sets additional params for the json template parser (JSON object string)"
+  },
+  "timeout": {
+    "type": "number",
+    "short": "-to",
+    "section": "server",
+    "default": 600,
+    "description": "server read/write timeout in seconds"
+  },
+  "threads-http": {
+    "type": "number",
+    "section": "server",
+    "default": -1,
+    "description": "number of threads used to process HTTP requests"
+  },
+  "cache-prompt": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--cache-prompt"
+      ],
+      "off": [
+        "--no-cache-prompt"
+      ]
+    },
+    "section": "cache",
+    "default": "on",
+    "description": "whether to enable prompt caching"
+  },
+  "cache-reuse": {
+    "type": "number",
+    "section": "cache",
+    "default": 0,
+    "description": "min chunk size to attempt reusing from the cache via KV shifting"
+  },
+  "metrics": {
+    "type": "boolean",
+    "section": "api",
+    "default": false,
+    "description": "enable prometheus compatible metrics endpoint"
+  },
+  "props": {
+    "type": "boolean",
+    "section": "api",
+    "default": false,
+    "description": "enable changing global properties via POST /props"
+  },
+  "slots": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--slots"
+      ],
+      "off": [
+        "--no-slots"
+      ]
+    },
+    "section": "api",
+    "default": "on",
+    "description": "expose slots monitoring endpoint"
+  },
+  "slot-save-path": {
+    "type": "file",
+    "section": "api",
+    "default": null,
+    "description": "path to save slot kv cache"
+  },
+  "media-path": {
+    "type": "file",
+    "section": "server",
+    "default": null,
+    "description": "directory for loading local media files; files accessible via file:// URLs"
+  },
+  "models-dir": {
+    "type": "file",
+    "section": "routing",
+    "default": null,
+    "description": "directory containing models for the router server"
+  },
+  "models-preset": {
+    "type": "file",
+    "section": "routing",
+    "default": null,
+    "description": "path to INI file containing model presets for the router server"
+  },
+  "models-max": {
+    "type": "number",
+    "section": "routing",
+    "default": 4,
+    "description": "for router server, maximum number of models to load simultaneously (0 = unlimited)"
+  },
+  "models-autoload": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--models-autoload",
+        "on"
+      ],
+      "off": [
+        "--models-autoload",
+        "off"
+      ]
+    },
+    "section": "routing",
+    "default": "on",
+    "description": "for router server, whether to automatically load models"
+  },
+  "jinja": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--jinja"
+      ],
+      "off": [
+        "--no-jinja"
+      ]
+    },
+    "section": "templates",
+    "default": "on",
+    "description": "whether to use jinja template engine for chat"
+  },
+  "reasoning-format": {
+    "type": "select",
+    "options": [
+      "none",
+      "deepseek",
+      "deepseek-legacy",
+      "gpt-oss"
+    ],
+    "section": "reasoning",
+    "default": "auto",
+    "description": "controls whether thought tags are allowed/extracted and in which format"
+  },
+  "reasoning": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--reasoning",
+        "on"
+      ],
+      "off": [
+        "--reasoning",
+        "off"
+      ],
+      "auto": [
+        "--reasoning",
+        "auto"
+      ]
+    },
+    "short": "-rea",
+    "section": "reasoning",
+    "default": "auto",
+    "description": "Use reasoning/thinking in the chat"
+  },
+  "reasoning-budget": {
+    "type": "number",
+    "section": "reasoning",
+    "default": -1,
+    "description": "token budget for thinking (-1 = unrestricted, 0 = immediate end, N>0 = token limit)"
+  },
+  "reasoning-budget-message": {
+    "type": "text",
+    "section": "reasoning",
+    "default": null,
+    "description": "message injected before the end-of-thinking tag when reasoning budget is exhausted"
+  },
+  "chat-template": {
+    "type": "text",
+    "section": "templates",
+    "default": null,
+    "description": "set custom jinja chat template"
+  },
+  "chat-template-file": {
+    "type": "file",
+    "section": "templates",
+    "default": null,
+    "description": "set custom jinja chat template file"
+  },
+  "skip-chat-parsing": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--skip-chat-parsing"
+      ],
+      "off": [
+        "--no-skip-chat-parsing"
+      ]
+    },
+    "section": "templates",
+    "default": "off",
+    "description": "force a pure content parser, even if a Jinja template is specified"
+  },
+  "prefill-assistant": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--prefill-assistant",
+        "on"
+      ],
+      "off": [
+        "--prefill-assistant",
+        "off"
+      ]
+    },
+    "section": "templates",
+    "default": "on",
+    "description": "whether to prefill the assistant's response if the last message is an assistant message"
+  },
+  "slot-prompt-similarity": {
+    "type": "number",
+    "short": "-sps",
+    "section": "api",
+    "default": 0.1,
+    "description": "how much the prompt must match to use that slot (0.0 = disabled)"
+  },
+  "sleep-idle-seconds": {
+    "type": "number",
+    "section": "server",
+    "default": -1,
+    "description": "number of seconds of idleness after which the server will sleep (-1 = disabled)"
+  },
+  "lookup-cache-static": {
+    "type": "file",
+    "short": "-lcs",
+    "section": "server",
+    "default": null,
+    "description": "path to static lookup cache to use for lookup decoding (not updated by generation)"
+  },
+  "lookup-cache-dynamic": {
+    "type": "file",
+    "short": "-lcd",
+    "section": "server",
+    "default": null,
+    "description": "path to dynamic lookup cache to use for lookup decoding (updated by generation)"
+  },
+  "parallel": {
+    "type": "number",
+    "short": "-np",
+    "section": "performance",
+    "default": -1,
+    "description": "number of server slots (-1 = auto)"
+  },
+  "hf-repo-draft": {
+    "type": "text",
+    "short": "-hfd",
+    "section": "speculative",
+    "default": null,
+    "description": "Hugging Face model repository for the draft model"
+  },
+  "spec-draft-threads": {
+    "type": "number",
+    "short": "-td",
+    "section": "speculative",
+    "default": -1,
+    "description": "number of threads to use during generation for draft model"
+  },
+  "spec-draft-threads-batch": {
+    "type": "number",
+    "short": "-tbd",
+    "section": "speculative",
+    "default": -1,
+    "description": "number of threads to use during batch processing for draft model"
+  },
+  "spec-draft-cpu-mask": {
+    "type": "text",
+    "short": "-Cd",
+    "section": "speculative",
+    "default": null,
+    "description": "Draft model CPU affinity mask"
+  },
+  "spec-draft-cpu-range": {
+    "type": "text",
+    "short": "-Crd",
+    "section": "speculative",
+    "default": null,
+    "description": "Ranges of CPUs for affinity for draft model"
+  },
+  "spec-draft-cpu-strict": {
+    "type": "number",
+    "options": [
+      "0",
+      "1"
+    ],
+    "section": "speculative",
+    "default": 0,
+    "description": "Use strict CPU placement for draft model"
+  },
+  "spec-draft-prio": {
+    "type": "number",
+    "section": "speculative",
+    "default": 0,
+    "description": "Set draft process/thread priority: 0=normal, 1=medium, 2=high, 3=realtime"
+  },
+  "spec-draft-poll": {
+    "type": "number",
+    "options": [
+      "0",
+      "1"
+    ],
+    "section": "speculative",
+    "default": 0,
+    "description": "Use polling to wait for draft model work"
+  },
+  "spec-draft-cpu-mask-batch": {
+    "type": "text",
+    "short": "-Cbd",
+    "section": "speculative",
+    "default": null,
+    "description": "Draft model CPU affinity mask for batch processing"
+  },
+  "spec-draft-cpu-strict-batch": {
+    "type": "number",
+    "options": [
+      "0",
+      "1"
+    ],
+    "section": "speculative",
+    "default": 0,
+    "description": "Use strict CPU placement for draft model batch processing"
+  },
+  "spec-draft-prio-batch": {
+    "type": "number",
+    "section": "speculative",
+    "default": 0,
+    "description": "Set draft process/thread priority for batch: 0=normal, 1=medium, 2=high, 3=realtime"
+  },
+  "spec-draft-poll-batch": {
+    "type": "number",
+    "options": [
+      "0",
+      "1"
+    ],
+    "section": "speculative",
+    "default": 0,
+    "description": "Use polling to wait for draft model batch work"
+  },
+  "spec-draft-override-tensor": {
+    "type": "text",
+    "short": "-otd",
+    "section": "speculative",
+    "default": null,
+    "description": "override tensor buffer type for draft model"
+  },
+  "spec-draft-cpu-moe": {
+    "type": "boolean",
+    "short": "-cmoed",
+    "section": "speculative",
+    "default": false,
+    "description": "keep all MoE weights in the CPU for the draft model"
+  },
+  "spec-draft-n-cpu-moe": {
+    "type": "number",
+    "short": "-ncmoed",
+    "section": "speculative",
+    "default": null,
+    "description": "keep the MoE weights of the first N layers in the CPU for the draft model"
+  },
+  "spec-draft-n-max": {
+    "type": "number",
+    "section": "speculative",
+    "default": 3,
+    "description": "number of tokens to draft for speculative decoding"
+  },
+  "spec-draft-n-min": {
+    "type": "number",
+    "section": "speculative",
+    "default": 0,
+    "description": "minimum number of draft tokens to use for speculative decoding"
+  },
+  "spec-draft-p-split": {
+    "type": "number",
+    "section": "speculative",
+    "default": 0.1,
+    "description": "speculative decoding split probability"
+  },
+  "spec-draft-p-min": {
+    "type": "number",
+    "section": "speculative",
+    "default": 0.75,
+    "description": "minimum speculative decoding probability (greedy)"
+  },
+  "spec-draft-device": {
+    "type": "text",
+    "short": "-devd",
+    "section": "speculative",
+    "default": null,
+    "description": "comma-separated list of devices to use for offloading the draft model"
+  },
+  "spec-draft-ngl": {
+    "type": "text",
+    "short": "-ngld",
+    "section": "speculative",
+    "default": "auto",
+    "description": "max. number of draft model layers to store in VRAM (number, 'auto', or 'all')"
+  },
+  "spec-draft-model": {
+    "type": "file",
+    "short": "-md",
+    "section": "speculative",
+    "default": null,
+    "description": "draft model for speculative decoding"
+  },
+  "spec-draft-ctx-size": {
+    "type": "number",
+    "short": "-cd",
+    "section": "speculative",
+    "default": 0,
+    "description": "size of the prompt context for draft model (0 = loaded from model)"
+  },
+  "spec-type": {
+    "type": "select",
+    "options": [
+      "none",
+      "draft-simple",
+      "draft-eagle3",
+      "draft-mtp",
+      "ngram-simple",
+      "ngram-map-k",
+      "ngram-map-k4v",
+      "ngram-mod",
+      "ngram-cache"
+    ],
+    "section": "speculative",
+    "default": "none",
+    "description": "comma-separated list of types of speculative decoding to use"
+  },
+  "spec-ngram-mod-n-min": {
+    "type": "number",
+    "section": "speculative",
+    "default": 48,
+    "description": "minimum number of ngram tokens for ngram-based speculative decoding (ngram-mod)"
+  },
+  "spec-ngram-mod-n-max": {
+    "type": "number",
+    "section": "speculative",
+    "default": 64,
+    "description": "maximum number of ngram tokens for ngram-based speculative decoding (ngram-mod)"
+  },
+  "spec-ngram-mod-n-match": {
+    "type": "number",
+    "section": "speculative",
+    "default": 24,
+    "description": "ngram-mod lookup length"
+  },
+  "spec-ngram-simple-size-n": {
+    "type": "number",
+    "section": "speculative",
+    "default": 12,
+    "description": "ngram size N for ngram-simple speculative decoding"
+  },
+  "spec-ngram-simple-size-m": {
+    "type": "number",
+    "section": "speculative",
+    "default": 48,
+    "description": "ngram size M for ngram-simple speculative decoding"
+  },
+  "spec-ngram-simple-min-hits": {
+    "type": "number",
+    "section": "speculative",
+    "default": 1,
+    "description": "minimum hits for ngram-simple speculative decoding"
+  },
+  "spec-ngram-map-k-size-n": {
+    "type": "number",
+    "section": "speculative",
+    "default": 12,
+    "description": "ngram size N for ngram-map-k speculative decoding"
+  },
+  "spec-ngram-map-k-size-m": {
+    "type": "number",
+    "section": "speculative",
+    "default": 48,
+    "description": "ngram size M for ngram-map-k speculative decoding"
+  },
+  "spec-ngram-map-k-min-hits": {
+    "type": "number",
+    "section": "speculative",
+    "default": 1,
+    "description": "minimum hits for ngram-map-k speculative decoding"
+  },
+  "spec-ngram-map-k4v-size-n": {
+    "type": "number",
+    "section": "speculative",
+    "default": 12,
+    "description": "ngram size N for ngram-map-k4v speculative decoding"
+  },
+  "spec-ngram-map-k4v-size-m": {
+    "type": "number",
+    "section": "speculative",
+    "default": 48,
+    "description": "ngram size M for ngram-map-k4v speculative decoding"
+  },
+  "spec-ngram-map-k4v-min-hits": {
+    "type": "number",
+    "section": "speculative",
+    "default": 1,
+    "description": "minimum hits for ngram-map-k4v speculative decoding"
+  },
+  "spec-default": {
+    "type": "boolean",
+    "section": "presets",
+    "default": false,
+    "description": "enable default speculative decoding config"
+  },
+  "model-vocoder": {
+    "type": "file",
+    "short": "-mv",
+    "section": "audio",
+    "default": null,
+    "description": "vocoder model for audio generation"
+  },
+  "tts-use-guide-tokens": {
+    "type": "boolean",
+    "section": "audio",
+    "default": false,
+    "description": "Use guide tokens to improve TTS word recall"
+  },
+  "embd-gemma-default": {
+    "type": "boolean",
+    "section": "presets",
+    "default": false,
+    "description": "use default EmbeddingGemma model"
+  },
+  "fim-qwen-1.5b-default": {
+    "type": "boolean",
+    "section": "presets",
+    "default": false,
+    "description": "use default Qwen 2.5 Coder 1.5B"
+  },
+  "fim-qwen-3b-default": {
+    "type": "boolean",
+    "section": "presets",
+    "default": false,
+    "description": "use default Qwen 2.5 Coder 3B"
+  },
+  "fim-qwen-7b-default": {
+    "type": "boolean",
+    "section": "presets",
+    "default": false,
+    "description": "use default Qwen 2.5 Coder 7B"
+  },
+  "fim-qwen-7b-spec": {
+    "type": "boolean",
+    "section": "presets",
+    "default": false,
+    "description": "use Qwen 2.5 Coder 7B + 0.5B draft for speculative decoding"
+  },
+  "fim-qwen-14b-spec": {
+    "type": "boolean",
+    "section": "presets",
+    "default": false,
+    "description": "use Qwen 2.5 Coder 14B + 0.5B draft for speculative decoding"
+  },
+  "fim-qwen-30b-default": {
+    "type": "boolean",
+    "section": "presets",
+    "default": false,
+    "description": "use default Qwen 3 Coder 30B A3B Instruct"
+  },
+  "gpt-oss-20b-default": {
+    "type": "boolean",
+    "section": "presets",
+    "default": false,
+    "description": "use gpt-oss-20b"
+  },
+  "gpt-oss-120b-default": {
+    "type": "boolean",
+    "section": "presets",
+    "default": false,
+    "description": "use gpt-oss-120b"
+  },
+  "vision-gemma-4b-default": {
+    "type": "boolean",
+    "section": "presets",
+    "default": false,
+    "description": "use Gemma 3 4B QAT"
+  },
+  "vision-gemma-12b-default": {
+    "type": "boolean",
+    "section": "presets",
+    "default": false,
+    "description": "use Gemma 3 12B QAT"
+  },
+  "rpc": {
+    "type": "text",
+    "section": "network",
+    "default": null,
+    "description": "comma-separated list of RPC servers (host:port)"
+  },
+  "checkpoint-min-step": {
+    "type": "number",
+    "short": "-cms",
+    "section": "cache",
+    "default": 256,
+    "description": "minimum spacing between context checkpoints in tokens (0 = no minimum)"
+  },
+  "embd-normalize": {
+    "type": "number",
+    "section": "embeddings",
+    "default": 2,
+    "description": "normalisation for embeddings (-1=none, 0=max absolute int16, 1=taxicab, 2=euclidean, >2=p-norm)"
+  },
+  "sse-ping-interval": {
+    "type": "number",
+    "section": "server",
+    "default": 30,
+    "description": "server SSE ping interval in seconds (-1 = disabled)"
+  },
+  "spec-draft-backend-sampling": {
+    "type": "select",
+    "options": {
+      "on": [
+        "--spec-draft-backend-sampling"
+      ],
+      "off": [
+        "--no-spec-draft-backend-sampling"
+      ]
+    },
+    "section": "speculative",
+    "default": "on",
+    "description": "offload draft sampling to the backend"
+  }
+}
